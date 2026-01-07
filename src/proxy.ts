@@ -1,11 +1,9 @@
-// middleware.ts
+// proxy.ts
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-
-  // List route yang tidak perlu middleware
   const excludePaths = [
     "/login",
     "/api/login",
@@ -15,18 +13,13 @@ export function middleware(request: NextRequest) {
     "/favicon.ico",
   ];
 
-  // Skip middleware untuk excluded paths
   if (excludePaths.some((path) => pathname.startsWith(path))) {
     return NextResponse.next();
   }
 
-  // Cek session cookie
   const sessionCookie = request.cookies.get("session");
-
-  // Jika tidak ada session cookie, redirect ke login
   if (!sessionCookie) {
     const loginUrl = new URL("/login", request.url);
-    // Tambahkan redirect URL asal
     loginUrl.searchParams.set("redirect", pathname);
     return NextResponse.redirect(loginUrl);
   }
@@ -34,7 +27,7 @@ export function middleware(request: NextRequest) {
   return NextResponse.next();
 }
 
-// Hanya terapkan ke route tertentu saja
+// The matcher config is unchanged
 export const config = {
   matcher: ["/", "/dashboard/:path*", "/files/:path*", "/profile/:path*"],
 };
