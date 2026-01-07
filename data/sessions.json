@@ -94,11 +94,5 @@
     "username": "secret",
     "expires": "2026-01-07T20:13:22.721Z",
     "createdAt": "2026-01-06T20:13:22.723Z"
-  },
-  {
-    "token": "a481ba1bcf2927b28e8e6cdd99a3f7bc4c7b6ce299700c54d899b5e6ab914fae",
-    "username": "secret",
-    "expires": "2026-01-07T20:48:21.815Z",
-    "createdAt": "2026-01-06T20:48:21.816Z"
   }
 ]
